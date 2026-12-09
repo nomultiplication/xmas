@@ -14,8 +14,13 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
 
       - name: Reassemble game ZIP
         run: cat christmas_game_upload.zip.part* > game.zip
@@ -40,4 +45,6 @@ jobs:
         with:
           path: site
 
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
