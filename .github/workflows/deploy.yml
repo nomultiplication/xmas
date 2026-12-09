@@ -14,8 +14,8 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    environment:
+      name: github-pages
 
       - name: Reassemble game ZIP
         run: cat christmas_game_upload.zip.part* > game.zip
